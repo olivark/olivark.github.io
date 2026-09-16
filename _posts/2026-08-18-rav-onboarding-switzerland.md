@@ -3,7 +3,7 @@ layout: post
 topic: "Swiss Life"
 title: "Registering with RAV in Switzerland: a practical guide based on my Zürich experience"
 date: 2026-08-18 00:00:00 +0200
-last_modified_at: 2026-08-18
+last_modified_at: 2026-09-16
 categories:
   - Switzerland
   - RAV
@@ -326,10 +326,24 @@ Those are two different document requests, so I followed each request separately
 
 </details>
 
+### Pension fund and accident insurance after employment ends
+
+Two other things changed after my employment ended.
+
+For my **second pillar**, my previous employer's pension fund was **Profond**. Since I was not moving directly into a new employer pension fund, I had to transfer the vested benefits to a vested benefits solution. In my case, I transferred them from **Profond to VIAC**.
+
+If you do not provide transfer instructions, the previous pension fund cannot just keep the money indefinitely. The usual fallback is that the vested benefits are eventually transferred to the **BVG Substitute Occupational Benefit Institution**. I would still treat the deadline as something to confirm with your own pension fund, because the practical instructions and reminders come from them.
+
+For **accident insurance**, my previous employer's accident insurer was **Vaudoise**. Once you are entitled to unemployment compensation, accident insurance is handled automatically through **Suva**. I did not arrange a separate accident policy through the RAV; the coverage came through the unemployment-insurance process.
+
+The point to watch is a possible gap between the end of your employer accident insurance and confirmed unemployment-compensation entitlement. If your dates are not straightforward, check this with your previous insurer, health insurer, RAV, Arbeitslosenkasse or Suva.
+
 **Official references:**  
 [arbeit.swiss : eServices and forms](https://www.arbeit.swiss/de/stellensuchende/eservices-und-formulare-fuer-die-arbeitslosenentschaedigung)  
 [Kanton Zürich : Arbeitslosenentschädigung](https://www.zh.ch/de/wirtschaft-arbeit/stellensuche-arbeitslosigkeit/arbeitslosenentschaedigung.html)  
-[Current Arbeitgeberbescheinigung form](https://www.arbeit.swiss/api/media/fileservice/sdweb-docs-prod-arbeitswiss-files/files/2026/05/30/c660bdfa-eabf-4898-a9c3-a8cb9fa6b9fa.pdf)
+[Current Arbeitgeberbescheinigung form](https://www.arbeit.swiss/api/media/fileservice/sdweb-docs-prod-arbeitswiss-files/files/2026/05/30/c660bdfa-eabf-4898-a9c3-a8cb9fa6b9fa.pdf)  
+[Suva : Unfallversicherung bei Arbeitslosigkeit](https://www.suva.ch/de-ch/versicherung/unfallversicherung/unfallversicherung-bei-arbeitslosigkeit)  
+[BVG Substitute Occupational Benefit Institution : transfer of pension assets](https://www.oak-bv.admin.ch/en/substitute-occupational-benefit-institution)
 
 ---
 
