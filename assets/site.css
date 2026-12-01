@@ -1075,12 +1075,12 @@ details summary {
 }
 
 /* Optional analytics consent */
-.cookie-banner[hidden],
+.analytics-preferences[hidden],
 .footer-privacy [hidden],
 .cookie-actions [hidden] {
   display: none;
 }
-.cookie-banner {
+.analytics-preferences {
   position: fixed;
   inset: auto 1rem 1rem;
   z-index: 200;
@@ -1150,7 +1150,7 @@ details summary {
   cursor: pointer;
   min-height: 44px;
 }
-.cookie-banner :is(a, button):focus-visible,
+.analytics-preferences :is(a, button):focus-visible,
 .footer-privacy :is(a, button):focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;

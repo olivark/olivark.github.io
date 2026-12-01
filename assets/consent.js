@@ -1,6 +1,7 @@
 (() => {
-  const banner = document.querySelector('#cookie-banner');
+  const banner = document.querySelector('#analytics-preferences');
   if (!banner) return;
+  const prompt = banner.parentElement;
   const settings = document.querySelector('#cookie-settings');
   const close = document.querySelector('#cookie-close');
   const current = document.querySelector('#cookie-current');
@@ -72,6 +73,9 @@
   }
   function show(manual = false) {
     returnFocus = document.activeElement;
+    // A visitor can open settings even when their browser hides the automatic prompt.
+    if (manual) prompt.after(banner);
+    else prompt.append(banner);
     current.textContent = consent
       ? `Current choice: analytics ${consent.choice === 'accepted' ? 'allowed' : 'rejected'}.`
       : '';

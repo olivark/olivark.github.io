@@ -77,6 +77,21 @@ for (const width of [1280, 375]) {
   });
 }
 
+test('footer cookie settings open when the automatic banner is filtered', async ({ page }) => {
+  await page.goto('/');
+  const reject = page.getByRole('button', { name: 'Reject analytics', exact: true });
+  await expect(reject).toBeVisible();
+  // EasyList Cookie hides the automatic prompt using this selector.
+  await page.addStyleTag({ content: '#cookie-banner { display: none !important; }' });
+  await expect(reject).toBeHidden();
+
+  await page.getByRole('button', { name: 'Cookie settings', exact: true }).click();
+  await expect(reject).toBeVisible();
+  await expect(reject).toBeFocused();
+  await reject.click();
+  await expect(reject).toBeHidden();
+});
+
 test('analytics waits for consent and withdrawal removes the running tag across tabs', async ({
   page,
   context,
