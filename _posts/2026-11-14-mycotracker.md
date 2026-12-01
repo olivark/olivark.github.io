@@ -7,37 +7,43 @@ description: "I started MycoTracker on November 14, 2026, to log my lion's mane 
 tags: [mushrooms, side-projects, web-development, record-keeping]
 ---
 
-When I started growing lion's mane, I had a few things I wanted to find out. How long did each growth cycle take? How much could I harvest from one block? Could I clone a mushroom from one of my harvests and eventually grow a new fruiting block from it?
+I started growing lion's mane because I wanted to see what I could learn from one fruiting block. How long would it take to get the first harvest? What would the block yield over several harvests? Could I eventually grow a new block from a mushroom I'd harvested myself?
 
-I wanted to write down what I tried so I could compare one attempt with the next. Once I started working with agar plates, I also had to remember where each one came from. Several might trace back to the same harvest, and others started with a transfer from another plate. The further I got from the original harvest, the more I was asking of a small sticker and my memory.
+I started recording dates and weights so I could compare one attempt with the next. Agar plates gave me something else to keep track of. Several plates could come from the same harvest, and a later plate could come from a transfer between plates. Looking at a sticker on a plate a few weeks later, I wanted to be able to retrace those steps.
 
-So I built **MycoTracker**.
+That's what I built **MycoTracker** for. A fruiting block can give me several harvests, called flushes. Each flush has a date and weight, and each plate can point to the flush or plate it came from. Once I drew those connections, I had a family tree. I made it the main screen so I could see how the records fit together as soon as I opened the app.
 
-A fruiting block can give me several harvests, called flushes. I log the date and weight of each flush under its block. A plate can trace back to a flush or to another plate. Once I drew those connections, I had a family tree. That became the main screen of the app.
+In the example below, block `B001` has two flushes. Selecting `November order · A001` highlights its link to the first harvest and the links to the two transfers that came from that plate. The app header reads **myco lineage** in these screenshots. Select any screenshot to open it at full size.
 
-## Keep the labels short
+[![Lineage map showing a lion’s mane block, its two flushes and the connections to the selected agar plate.]({{ '/assets/images/01-lineage-canvas.png' | relative_url }}){: .post-summary-image width="2880" height="2332" loading="lazy"}]({{ '/assets/images/01-lineage-canvas.png' | relative_url }})
 
-My first idea was to put the block number at the beginning of every plate ID. It was handy for seeing where a plate's history started. I'd still have to look up which flush or plate it came from directly.
+## What fits on a plate label {#keep-the-labels-short}
 
-Now blocks, flushes and plates each get their own short IDs. Plates also belong to named batches, and each batch starts at `A001`. If I have two plates marked `A001`, the batch tells me which one I'm looking at. I can find `November order · A001` on the map and click it to see its source. That's about as much as I want to fit on a label.
+My first idea was to put the block number at the beginning of every plate ID. That told me where the lineage began. When I wanted to know which harvest or transfer a plate came from directly, I still had to look it up.
+
+That taught me that the label only had to tell me which plate I was holding. Blocks, flushes and plates now each get short IDs. Plates also belong to named batches, each starting at `A001`. I can label a plate `November order · A001`, find it on the map and let the app show me its source. MycoTracker saves that link with the record, so I can trace the lineage across batches.
 
 ## Finding my way around the tree
 
-I can drag cards around to keep related records together. The lines follow the cards, and selecting one highlights its immediate connections. When branches cross, I can follow the one I'm interested in without trying to trace a line through half the screen. I can also see which blocks and plates I've marked as contaminated or spent without opening each one.
+I wanted to arrange the tree in a way that made sense to me as the experiment grew. I can drag related cards together, and the lines follow them. When branches cross, clicking a card highlights the connections that go straight to and from it. Health labels on the cards let me spot plates or blocks I've marked as contaminated or spent as I scan the tree.
 
-Once the tree gets too big for the screen, **Fit all** brings it back into view. Zoom far enough out and the cards become coloured blocks with the lines still visible. I can see where a branch starts, then zoom in around the cursor when I need to read the labels.
+As the tree grows, I want to be able to step back, find a branch and get close enough to read a label again. **Fit all** brings the whole tree into view. Up close, the app draws SVG lines between interactive cards. Zoom out far enough and it draws the tree on an HTML canvas, with coloured blocks in place of the cards. Both views use the same paths for the lines, so I can keep my bearings as I zoom in around the cursor.
 
-The connections matter when I delete something, too. Deleting a block removes the records below it, from its flushes down to any plates that trace back to them. The confirmation tells me how many records I'm about to delete, which can be quite a few for a button I clicked on one card.
+The same links tell the app which records belong to a branch. Deleting a block also removes the flushes and plates that trace back to it. Since I might have clicked a single card, I made the confirmation show how many records the deletion would remove.
 
 ## Photos belong with the record
 
-A health label tells me what I wrote down. A photo helps me remember what I was looking at. I can attach several photos to a record and look through them alongside its date and source. The browser makes smaller JPEG copies for the app and leaves the originals on my device.
+A health label tells me what I wrote down. A photo helps me remember what I was looking at. I can attach several photos when I edit a record and look through them alongside its date and source. The browser makes smaller JPEG copies for the app and leaves the originals on my device.
 
-That made storage a decision I had to pay attention to. MycoTracker saves to IndexedDB and can bring across records from the earlier version that used localStorage. The records live in the browser I used to enter them. To make a backup or move them to another device, I export a JSON file with the photo copies included. If a save fails, the app prompts me to export while the records are still open.
+[![Agar plate editor showing the first harvest as the source, the November order batch, and fields for photos and notes.]({{ '/assets/images/02-agar-plate-editor.png' | relative_url }}){: .post-summary-image width="2880" height="2332" loading="lazy"}]({{ '/assets/images/02-agar-plate-editor.png' | relative_url }})
 
-## What I can do with the export
+I started with `localStorage` because it was a simple way to save dates, weights and notes in the browser. Once I started attaching photos, even the smaller JPEGs added up quickly. I switched to IndexedDB for the extra space and kept the app local to the browser. On the first run after the change, MycoTracker can pick up existing records from `localStorage` and save them to IndexedDB.
 
-I wanted the export to be useful outside MycoTracker too. Here's a shortened example with made-up records and simplified IDs.
+## Backing up my records and using them elsewhere {#what-i-can-do-with-the-export}
+
+When I want a backup outside the browser, I export a JSON file that includes the records and the smaller copies of my photos. I can import the file into MycoTracker to restore my records or move them to another browser. If a local save fails, the app prompts me to export while the records are still open.
+
+I also wanted the export to help me answer the questions I started with. The JSON includes dates and weights, along with the links between records. Another app could use those links to calculate the time between the recorded block date and its first flush, or add up the harvest weights for that block. Here's a shortened example using the block, first harvest and selected plate from the map above. I've simplified the IDs.
 
 ```json
 {
@@ -45,12 +51,14 @@ I wanted the export to be useful outside MycoTracker too. Here's a shortened exa
     {
       "id": "block-1",
       "kind": "block",
-      "parentId": null
+      "parentId": null,
+      "date": "2026-11-14"
     },
     {
       "id": "flush-1",
       "kind": "flush",
       "parentId": "block-1",
+      "date": "2026-11-19",
       "weight": "180 g"
     },
     {
@@ -64,12 +72,16 @@ I wanted the export to be useful outside MycoTracker too. Here's a shortened exa
 }
 ```
 
-Each `parentId` points to the record it came from. I can move the cards around all I like and another app can still follow that plate back to the flush and the block. If I wanted to chart how much each block yielded, the relationships are already there. I'd have to convert entries like `180 g` to a common unit first.
+The `parentId` field lets another app follow a plate back to its flush and block even after I've rearranged the cards. To add up harvest weights, I'd first convert entries like `180 g` to a common unit. I might build those charts into MycoTracker once I have a better sense of which comparisons I keep going back to.
 
 ## Keeping track of suppliers and supplies
 
-I also wanted to remember where I bought a block or how much a box of plates had cost. Inventory gives supplier contacts and supplies their own lists, and I can link a seller from a block or plate. When I open the map, I can get straight to the branch I was looking for.
+I gave supplier contacts and supply costs their own screen so the map could stay focused on lineage. A block or plate can link to a seller from the **Contacts** tab, so I can look up where I bought it straight from its card.
 
-The test for me is what happens a few weeks later. I pick up a plate, find its card and follow the line back to the harvest. If I want to know what it looked like the last time I checked, the photos are there too.
+[![Inventory Contacts tab showing example suppliers and the number of records linked to each.]({{ '/assets/images/03-inventory-contacts.png' | relative_url }}){: .post-summary-image width="2880" height="1610" loading="lazy"}]({{ '/assets/images/03-inventory-contacts.png' | relative_url }})
 
-I want to look back after a few harvests and see what worked and what I'd change. I'm still working out what it takes to get the same result twice.
+In **General supplies**, I can look up how many plates I ordered, what they cost and who sold them to me.
+
+[![Inventory General supplies tab showing quantities, costs and sellers for plates, scalpels and gloves.]({{ '/assets/images/04-inventory-supplies.png' | relative_url }}){: .post-summary-image width="2880" height="1930" loading="lazy"}]({{ '/assets/images/04-inventory-supplies.png' | relative_url }})
+
+The test for me comes a few weeks later. I pick up a plate, find its card and see if I can retrace what I did. I'm still learning what it takes to get the same result twice. Having the dates, photos and lineage together gives me something to look back on when I'm deciding what to try next.
