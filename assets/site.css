@@ -1076,8 +1076,7 @@ details summary {
 
 /* Optional analytics consent */
 .analytics-preferences[hidden],
-.footer-privacy [hidden],
-.cookie-actions [hidden] {
+.footer-privacy [hidden] {
   display: none;
 }
 .analytics-preferences {
@@ -1096,9 +1095,15 @@ details summary {
 .cookie-content {
   padding: clamp(1rem, 3vw, 1.5rem);
 }
-.cookie-content h2 {
+.cookie-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+.cookie-heading h2 {
   font-size: 1.2rem;
-  margin: 0 0 0.6rem;
+  margin: 0;
   letter-spacing: -0.02em;
 }
 .cookie-content p {
@@ -1115,8 +1120,8 @@ details summary {
   gap: 0.7rem;
   margin-top: 1rem;
 }
-.cookie-actions button {
-  flex: 1 1 150px;
+.cookie-actions button,
+.cookie-heading button {
   min-height: 44px;
   padding: 0.7rem 1rem;
   background: var(--surface);
@@ -1128,7 +1133,18 @@ details summary {
   font-weight: 700;
   cursor: pointer;
 }
-.cookie-actions button:hover {
+.cookie-actions button {
+  flex: 1 1 150px;
+}
+.cookie-heading button {
+  flex-shrink: 0;
+  min-width: 44px;
+  padding: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.cookie-actions button:hover,
+.cookie-heading button:hover {
   background: var(--light-green);
 }
 .footer-privacy {

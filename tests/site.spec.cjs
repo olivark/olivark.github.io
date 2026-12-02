@@ -92,6 +92,52 @@ test('footer cookie settings open when the automatic banner is filtered', async 
   await expect(reject).toBeHidden();
 });
 
+test('cookie settings can be closed without choosing', async ({ page }) => {
+  await page.goto('/');
+  const settings = page.getByRole('button', { name: 'Cookie settings', exact: true });
+  const panel = page.getByRole('region', { name: 'Allow analytics cookies?' });
+  await settings.click();
+  await panel.getByRole('button', { name: 'Close cookie settings', exact: true }).click();
+  await expect(panel).toBeHidden();
+  await expect(settings).toBeFocused();
+  expect(await page.evaluate(() => localStorage.getItem('analytics-consent-v1'))).toBeNull();
+
+  await page.reload();
+  await expect(settings).toBeVisible();
+  await expect(panel).toBeHidden();
+  await settings.click();
+  await expect(panel).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(settings).toBeFocused();
+});
+
+test('the automatic cookie prompt appears once per tab without a choice', async ({ page }) => {
+  const panel = page.locator('#analytics-preferences');
+  await page.goto('/');
+  await expect(panel).toBeVisible();
+
+  await page.addInitScript(() => {
+    new MutationObserver((changes) => {
+      if (
+        changes.some(
+          ({ target, oldValue }) => target.id === 'analytics-preferences' && oldValue !== null,
+        )
+      ) {
+        window.cookiePromptOpened = true;
+      }
+    }).observe(document, { subtree: true, attributeFilter: ['hidden'], attributeOldValue: true });
+  });
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Cookie settings', exact: true })).toBeVisible();
+  await expect(panel).toBeHidden();
+  expect(await page.evaluate(() => window.cookiePromptOpened)).toBeUndefined();
+
+  const newTab = await page.context().newPage();
+  await newTab.goto('/');
+  await expect(newTab.locator('#analytics-preferences')).toBeVisible();
+});
+
 test('analytics waits for consent and withdrawal removes the running tag across tabs', async ({
   page,
   context,
@@ -108,6 +154,7 @@ test('analytics waits for consent and withdrawal removes the running tag across 
   await rejectAnalytics(page);
   await page.reload();
   await expect(page.getByRole('button', { name: 'Cookie settings' })).toBeVisible();
+  await expect(page.locator('#analytics-preferences')).toHaveAttribute('hidden', '');
   expect(requests).toBe(0);
   await page.getByRole('button', { name: 'Cookie settings' }).click();
   await page.getByRole('button', { name: 'Accept analytics', exact: true }).click();

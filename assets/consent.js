@@ -7,10 +7,26 @@
   const current = document.querySelector('#cookie-current');
   const id = banner.dataset.analyticsId;
   const key = 'analytics-consent-v1';
+  const promptKey = 'analytics-prompt-shown';
   const lifetime = Number(banner.dataset.consentDays) * 24 * 60 * 60 * 1000;
   let loaded = false;
   let returnFocus;
   let expiryTimer;
+  let prompted = false;
+  try {
+    prompted = sessionStorage.getItem(promptKey) === '1';
+  } catch (_) {
+    /* Start without a recorded prompt when session storage is blocked. */
+  }
+  function setPrompted(value) {
+    prompted = value;
+    try {
+      if (value) sessionStorage.setItem(promptKey, '1');
+      else sessionStorage.removeItem(promptKey);
+    } catch (_) {
+      /* The in-memory flag still applies to this page. */
+    }
+  }
   function read() {
     try {
       const value = JSON.parse(localStorage.getItem(key));
@@ -68,18 +84,18 @@
     document.head.append(script);
   }
   function hide() {
+    const restoreFocus = banner.contains(document.activeElement);
     banner.hidden = true;
-    if (banner.contains(document.activeElement)) (returnFocus || settings).focus();
+    if (restoreFocus) returnFocus?.focus();
   }
   function show(manual = false) {
-    returnFocus = document.activeElement;
+    returnFocus = manual ? settings : document.activeElement;
     // A visitor can open settings even when their browser hides the automatic prompt.
     if (manual) prompt.after(banner);
     else prompt.append(banner);
     current.textContent = consent
       ? `Current choice: analytics ${consent.choice === 'accepted' ? 'allowed' : 'rejected'}.`
       : '';
-    close.hidden = !consent;
     banner.hidden = false;
     if (manual) document.querySelector('#cookie-reject').focus();
   }
@@ -97,6 +113,7 @@
     }
     if (consent) {
       hide();
+      if (prompted) setPrompted(false);
       // Recheck periodically because setTimeout cannot represent 180 days.
       expiryTimer = setTimeout(
         () => {
@@ -105,7 +122,10 @@
         },
         Math.min(consent.expires - Date.now(), 60 * 60 * 1000),
       );
-    } else show();
+    } else if (!prompted) {
+      setPrompted(true);
+      show();
+    }
   }
   function choose(choice) {
     consent = { choice, expires: Date.now() + lifetime };
@@ -121,7 +141,7 @@
   settings.addEventListener('click', () => show(true));
   close.addEventListener('click', hide);
   banner.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && consent) hide();
+    if (event.key === 'Escape') hide();
   });
   window.addEventListener('storage', (event) => {
     if (event.key === key || event.key === null) {
