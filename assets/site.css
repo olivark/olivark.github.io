@@ -764,6 +764,32 @@ pre code {
 .post-summary-image {
   width: min(100%, 520px);
 }
+.post-photo-collage {
+  margin: 1.5rem 0;
+}
+.post-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.post-photo-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+}
+.post-photo-collage figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-style: italic;
+  text-align: center;
+}
+@media (max-width: 480px) {
+  .post-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 details summary {
   cursor: pointer;
 }
