@@ -53,6 +53,8 @@ Each transcribed page is linked to its corresponding photograph, so I can easily
 
 I also asked AI to polish both journals into more fluid travel narratives, while keeping the original transcriptions intact.
 
+[![Fieldnotes showing the transcribed travel journal alongside the original handwritten page, with uncertain entries highlighted in the sidebar.]({{ '/assets/images/fieldnotes.png' | relative_url }}){: .post-summary-image width="3456" height="1848" loading="lazy"}]({{ '/assets/images/fieldnotes.png' | relative_url }})
+
 ## Things I'd forgotten
 
 What I particularly enjoyed about this little project was rediscovering moments I'd completely forgotten about.
